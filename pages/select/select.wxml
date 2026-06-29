@@ -1,0 +1,36 @@
+<!--pages/select/select.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="page-title">选择听写词语</text>
+    <text class="page-subtitle">已选择 {{selectedCount}} / {{wordList.length}}</text>
+  </view>
+
+  <view class="content">
+    <view class="action-bar">
+      <button class="select-btn" bindtap="selectAll" wx:if="{{!allSelected}}">
+        <text class="btn-icon">☑</text>
+        <text class="btn-text">全选</text>
+      </button>
+      <button class="select-btn" bindtap="cancelAll" wx:else>
+        <text class="btn-icon">☐</text>
+        <text class="btn-text">取消全选</text>
+      </button>
+    </view>
+
+    <scroll-view scroll-y class="word-list">
+      <view class="word-item" wx:for="{{wordList}}" wx:key="index" bindtap="toggleSelect" data-index="{{index}}">
+        <view class="word-checkbox">
+          <text class="checkbox-icon" wx:if="{{item.selected}}">✓</text>
+        </view>
+        <text class="word-text">{{item.word}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="button-group">
+      <button class="btn btn-secondary" bindtap="goBack">返回</button>
+      <button class="btn btn-primary" bindtap="startDictation" disabled="{{selectedCount === 0}}">
+        开始听写（{{selectedCount}}）
+      </button>
+    </view>
+  </view>
+</view>

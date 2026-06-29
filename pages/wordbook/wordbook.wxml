@@ -1,0 +1,60 @@
+<!--pages/wordbook/wordbook.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">词库管理</text>
+    <button class="btn-create" bindtap="onCreateWordbook">创建词库</button>
+  </view>
+
+  <view class="wordbook-list">
+    <view wx:if="{{wordbookList.length === 0}}" class="empty">
+      <text>暂无词库，点击"创建词库"开始添加</text>
+    </view>
+
+    <view wx:for="{{wordbookList}}" wx:key="id" class="wordbook-item">
+      <view class="wordbook-header" bindtap="onToggleSelect" data-id="{{item.id}}">
+        <checkbox class="wordbook-checkbox" checked="{{item.selected}}" />
+        <view class="wordbook-info">
+          <text class="wordbook-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="wordbook-meta">
+        <text class="wordbook-count">{{item.words.length}} 个词语</text>
+        <text class="wordbook-time">{{item.updateTime || item.createTime}}</text>
+      </view>
+      <view class="wordbook-actions">
+        <button class="btn-action btn-use" bindtap="onUseWordbook" data-id="{{item.id}}">使用</button>
+        <button class="btn-action btn-edit" bindtap="onEditWordbook" data-id="{{item.id}}">编辑</button>
+        <button class="btn-action btn-delete" bindtap="onDeleteWordbook" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部批量听写按钮 -->
+  <view class="bottom-actions">
+    <button class="btn-batch btn-dictation-all" bindtap="onDictationAll">全部听写</button>
+    <button class="btn-batch btn-dictation-random" bindtap="onDictationRandom">随机听写</button>
+  </view>
+</view>
+
+<!-- 随机听写数量输入弹窗（放在 container 外层） -->
+<view class="dialog-mask" wx:if="{{showRandomDialog}}">
+  <view class="dialog-box">
+    <view class="dialog-title">随机听写</view>
+    <view class="dialog-content">
+      <text>请输入每个词库抽取的词语数量</text>
+      <input
+        class="dialog-input"
+        type="number"
+        placeholder="请输入数量"
+        value="{{randomInputValue}}"
+        bindinput="onRandomInputChange"
+        confirm-type="done"
+        bindconfirm="onConfirmRandomDialog"
+      />
+    </view>
+    <view class="dialog-buttons">
+      <button class="dialog-btn dialog-btn-cancel" bindtap="onCancelRandomDialog">取消</button>
+      <button class="dialog-btn dialog-btn-confirm" bindtap="onConfirmRandomDialog">确定</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="header-title">听写小程序</text>
+    <text class="header-subtitle">拍照识别，轻松听写</text>
+  </view>
+
+  <!-- 用户信息栏 -->
+  <view wx:if="{{isLoggedIn}}" class="user-bar">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <text class="nickname">{{userInfo.nickName}}</text>
+    <button class="btn-logout" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <view class="content">
+    <view class="card chinese-card" bindtap="goToDictation" data-language="chinese">
+      <view class="card-icon chinese-icon">📖</view>
+      <view class="card-info">
+        <text class="card-title">中文听写</text>
+        <text class="card-desc">语文词语听写练习</text>
+      </view>
+      <view class="card-arrow">></view>
+    </view>
+
+    <view class="card english-card" bindtap="goToDictation" data-language="en">
+      <view class="card-icon english-icon">📚</view>
+      <view class="card-info">
+        <text class="card-title">英文听写</text>
+        <text class="card-desc">English Dictation</text>
+      </view>
+      <view class="card-arrow">></view>
+    </view>
+
+    <view class="tips-card">
+      <text class="tips-title">使用说明</text>
+      <text class="tips-text">1. 选择听写语言</text>
+      <text class="tips-text">2. 拍照识别词语</text>
+      <text class="tips-text">3. 选择要听写的词语</text>
+      <text class="tips-text">4. 开始听写练习</text>
+    </view>
+
+    <view class="history-btn" bindtap="goToHistory">
+      <text class="history-icon">📊</text>
+      <text class="history-text">查看历史记录</text>
+    </view>
+
+    <view class="wordbook-btn" bindtap="goToWordbook">
+      <text class="wordbook-icon">📚</text>
+      <text class="wordbook-text">词库管理</text>
+    </view>
+  </view>
+</view>

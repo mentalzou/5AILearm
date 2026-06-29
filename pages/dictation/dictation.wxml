@@ -1,0 +1,72 @@
+<!--pages/dictation/dictation.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+    <text class="progress-text">{{currentIndex + 1}} / {{total}}</text>
+  </view>
+
+  <view class="content">
+    <!-- 词语显示区域（可切换显示/隐藏） -->
+    <view class="word-section">
+      <text class="word-text" wx:if="{{showWord}}">{{currentWord}}</text>
+      <text class="word-placeholder" wx:else>点击"查看词语"</text>
+    </view>
+
+    <!-- 按钮区域 -->
+    <view class="button-group-row">
+      <button class="btn btn-secondary toggle-btn" bindtap="toggleShowWord">
+        {{showWord ? '隐藏词语' : '查看词语'}}
+      </button>
+      <button class="btn btn-secondary play-btn" bindtap="playCurrentWord">
+        🔊 播放语音
+      </button>
+    </view>
+
+    <!-- 输入区域 -->
+    <view class="input-section">
+      <input
+        class="dictation-input"
+        placeholder="请输入答案"
+        value="{{currentAnswer}}"
+        bindinput="onInput"
+        confirm-type="next"
+        bindconfirm="onNext"
+      />
+    </view>
+
+    <!-- 按钮区域 -->
+    <view class="button-group">
+      <button wx:if="{{started && currentIndex > 0}}" class="btn btn-secondary prev-btn" bindtap="onPrev">上一个</button>
+      <button class="btn btn-primary next-btn" bindtap="onNext">
+        {{started ? '下一个' : '开始听写'}}
+      </button>
+    </view>
+
+    <!-- 已完成的词语标记 -->
+    <view class="completed-section" wx:if="{{completedCount > 0}}">
+      <text class="completed-title">已完成 {{completedCount}} 个</text>
+      <view class="completed-dots">
+        <view
+          class="completed-dot"
+          wx:for="{{completedList}}"
+          wx:key="index"
+          data-status="{{item}}"
+        >
+          <text class="dot-icon" wx:if="{{item === 'answered'}}">✓</text>
+          <text class="dot-icon skipped" wx:elif="{{item === 'skipped'}}">○</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tips-section">
+      <text class="tips-title">听写说明</text>
+      <text class="tips-text">1. 点击"查看词语"看一眼词语</text>
+      <text class="tips-text">2. 记住词语后点击"隐藏词语"</text>
+      <text class="tips-text">3. 在输入框中输入答案</text>
+      <text class="tips-text">4. 点击"下一个"继续听写</text>
+    </view>
+  </view>
+</view>

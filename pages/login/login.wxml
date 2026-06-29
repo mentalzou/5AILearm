@@ -1,0 +1,21 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <text class="app-name">听写小程序</text>
+    <text class="welcome-text">欢迎使用听写练习工具</text>
+  </view>
+
+  <view class="login-content">
+    <text class="tips">登录后即可使用全部功能</text>
+    <text class="features">- 创建和管理个人词库\n- 记录听写历史\n- 数据云端同步（即将上线）</text>
+
+    <button class="btn-login" bindtap="onLogin" loading="{{loading}}">
+      微信一键登录
+    </button>
+  </view>
+
+  <view class="footer">
+    <text class="agreement">登录即表示同意用户协议和隐私政策</text>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/ocr/ocr",
+    "pages/select/select",
+    "pages/dictation/dictation",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/wordbook/wordbook",
+    "pages/createWordbook/createWordbook",
+    "pages/editWordbook/editWordbook"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "听写小程序",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

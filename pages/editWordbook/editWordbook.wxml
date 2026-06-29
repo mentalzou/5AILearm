@@ -1,0 +1,54 @@
+<!--pages/editWordbook/editWordbook.wxml-->
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">词库名称</text>
+      <input class="input" placeholder="请输入词库名称" bindinput="onNameInput" value="{{name}}" />
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">OCR 识别添加</text>
+    <view class="ocr-buttons">
+      <button class="btn-ocr" bindtap="onTakePhoto">📷 拍照识别</button>
+      <button class="btn-ocr" bindtap="onChooseImage">🖼️ 选择图片</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">手动录入</text>
+    <textarea class="textarea" placeholder="输入词语，多个词语用换行或逗号分隔" bindinput="onManualWordsInput" value="{{manualWords}}" />
+    <button class="btn-add" bindtap="onAddManualWords">添加词语</button>
+  </view>
+
+  <view class="section">
+    <text class="section-title">词语列表 ({{words.length}})</text>
+
+    <view wx:if="{{mode === 'dictation'}}" class="select-actions">
+      <button class="btn-select" bindtap="onSelectAll">全选</button>
+      <button class="btn-select" bindtap="onDeselectAll">取消全选</button>
+      <button class="btn-select btn-random" bindtap="onRandomSelect">随机选择</button>
+    </view>
+
+    <view class="words-list">
+      <view wx:if="{{words.length === 0}}" class="empty">
+        <text>暂无词语</text>
+      </view>
+      <view wx:for="{{wordsWithStatus}}" wx:key="index" class="word-item">
+        <view class="word-content" bindtap="onSelectWord" data-index="{{index}}">
+          <checkbox wx:if="{{mode === 'dictation'}}" checked="{{item.selected}}" class="word-checkbox" />
+          <text class="word-text">{{item.word}}</text>
+        </view>
+        <text wx:if="{{mode === 'edit'}}" class="word-delete" catchtap="onDeleteWord" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{mode === 'edit'}}">
+    <button class="btn-save" bindtap="onSave">保存修改</button>
+  </block>
+
+  <block wx:if="{{mode === 'dictation'}}">
+    <button class="btn-start" bindtap="onStartDictation">开始听写 ({{selectedWords.length}})</button>
+  </block>
+</view>

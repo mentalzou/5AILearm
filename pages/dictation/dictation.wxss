@@ -1,0 +1,178 @@
+/* pages/dictation/dictation.wxss */
+.header {
+  padding: 30rpx 20rpx;
+  background: #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #f0f0f0;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4A90E2 0%, #357ABD 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.content {
+  padding: 40rpx 20rpx;
+}
+
+.word-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200rpx;
+  margin-bottom: 30rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+}
+
+.word-text {
+  font-size: 72rpx;
+  font-weight: 600;
+  color: #333333;
+  animation: fadeIn 0.3s ease;
+}
+
+.word-placeholder {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}
+
+.button-group-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.toggle-btn, .play-btn {
+  flex: 1;
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-section {
+  margin-bottom: 40rpx;
+}
+
+.dictation-input {
+  width: 100%;
+  height: 100rpx;
+  padding: 0 30rpx;
+  border: 3rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.dictation-input:focus {
+  border-color: #4A90E2;
+}
+
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.next-btn {
+  flex: 1;
+}
+
+.prev-btn {
+  flex: 0 0 auto;
+}
+
+.completed-section {
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 30rpx;
+}
+
+.completed-title {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.completed-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.completed-dot {
+  width: 50rpx;
+  height: 50rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #d0d0d0;
+}
+
+.dot-icon {
+  font-size: 24rpx;
+  color: #52C41A;
+  font-weight: bold;
+}
+
+.dot-icon.skipped {
+  color: #999999;
+}
+
+.tips-section {
+  background: #E6F7FF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.tips-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4A90E2;
+  margin-bottom: 16rpx;
+}
+
+.tips-text {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 2;
+  padding-left: 20rpx;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

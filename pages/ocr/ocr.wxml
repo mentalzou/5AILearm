@@ -1,0 +1,63 @@
+<!--pages/ocr/ocr.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="page-title">{{language === 'chinese' ? '中文听写' : '英文听写'}}</text>
+    <text class="page-subtitle">拍照识别图片中的词语</text>
+  </view>
+
+  <view class="content">
+    <!-- 拍照区域 -->
+    <view class="camera-section">
+      <view class="camera-preview" wx:if="{{imagePath}}">
+        <image src="{{imagePath}}" mode="aspectFit" class="preview-image"></image>
+        <button class="btn retake-btn" bindtap="takePhoto">重新拍照</button>
+      </view>
+      <view class="camera-placeholder" wx:else bindtap="takePhoto">
+        <text class="camera-icon">📷</text>
+        <text class="camera-text">点击拍照</text>
+        <text class="camera-hint">识别图片中的词语</text>
+      </view>
+    </view>
+
+    <!-- 识别结果 -->
+    <view class="result-section" wx:if="{{wordList.length > 0}}">
+      <view class="result-header">
+        <text class="result-title">识别结果（{{wordList.length}} 个词语）</text>
+        <text class="result-hint">点击词语可编辑</text>
+      </view>
+
+      <scroll-view scroll-y class="word-list">
+        <view class="word-item" wx:for="{{wordList}}" wx:key="index">
+          <text class="word-text">{{item}}</text>
+          <view class="word-actions">
+            <button class="action-btn edit-btn" bindtap="editWord" data-index="{{index}}">编辑</button>
+            <button class="action-btn delete-btn" bindtap="deleteWord" data-index="{{index}}">删除</button>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="button-group">
+        <button class="btn btn-secondary" bindtap="takePhoto">重新拍照</button>
+        <button class="btn btn-primary" bindtap="confirmWords" disabled="{{wordList.length === 0}}">下一步</button>
+      </view>
+    </view>
+
+    <!-- 识别中 -->
+    <view class="loading-section" wx:if="{{isRecognizing}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在识别...</text>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <modal class="edit-modal" wx:if="{{showEditModal}}">
+    <view class="modal-content">
+      <text class="modal-title">编辑词语</text>
+      <input class="modal-input" value="{{editingWord}}" bindinput="onEditInput" placeholder="请输入词语" />
+      <view class="modal-buttons">
+        <button class="btn btn-secondary" bindtap="cancelEdit">取消</button>
+        <button class="btn btn-primary" bindtap="confirmEdit">确定</button>
+      </view>
+    </view>
+  </modal>
+</view>

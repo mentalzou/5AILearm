@@ -1,0 +1,74 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="page-title">历史记录</text>
+  </view>
+
+  <view class="content">
+    <!-- 历史记录列表 -->
+    <scroll-view scroll-y class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-card" wx:for="{{historyList}}" wx:key="id">
+        <view class="card-header" bindtap="toggleDetail" data-id="{{item.id}}">
+          <view class="card-info">
+            <text class="card-language {{item.language === '中文' ? 'chinese' : 'english'}}">
+              {{item.language}}
+            </text>
+            <text class="card-date">{{item.date}}</text>
+          </view>
+          <view class="card-score">
+            <text class="score-number {{item.accuracy >= 60 ? 'pass' : 'fail'}}">
+              {{item.accuracy}}%
+            </text>
+            <text class="detail-icon">{{item.showDetail ? '▲' : '▼'}}</text>
+          </view>
+        </view>
+
+        <!-- 详细信息 -->
+        <view class="card-detail" wx:if="{{item.showDetail}}">
+          <view class="detail-stats">
+            <view class="stat-item">
+              <text class="stat-value">{{item.wordCount}}</text>
+              <text class="stat-label">词数</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value correct">{{item.correctCount}}</text>
+              <text class="stat-label">正确</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value error">{{item.wordCount - item.correctCount}}</text>
+              <text class="stat-label">错误</text>
+            </view>
+          </view>
+
+          <view class="detail-words">
+            <text class="detail-title">听写词语</text>
+            <view class="word-tags">
+              <text
+                class="word-tag {{word.isCorrect ? 'correct' : 'wrong'}}"
+                wx:for="{{item.words}}"
+                wx:key="index"
+                wx:for-item="word"
+              >
+                {{word.word}}
+              </text>
+            </view>
+          </view>
+
+          <view class="card-actions">
+            <button class="action-btn delete-btn" bindtap="deleteRecord" data-id="{{item.id}}">
+              删除记录
+            </button>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">开始你的第一次听写吧！</text>
+      <button class="btn btn-primary" bindtap="goHome">开始听写</button>
+    </view>
+  </view>
+</view>

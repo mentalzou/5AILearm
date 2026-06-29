@@ -1,0 +1,38 @@
+<!--pages/createWordbook/createWordbook.wxml-->
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">词库名称</text>
+      <input class="input" placeholder="请输入词库名称" bindinput="onNameInput" value="{{name}}" />
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">OCR 识别添加</text>
+    <view class="ocr-buttons">
+      <button class="btn-ocr" bindtap="onTakePhoto">📷 拍照识别</button>
+      <button class="btn-ocr" bindtap="onChooseImage">🖼️ 选择图片</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">手动录入</text>
+    <textarea class="textarea" placeholder="输入词语，多个词语用换行或逗号分隔" bindinput="onManualWordsInput" value="{{manualWords}}" />
+    <button class="btn-add" bindtap="onAddManualWords">添加词语</button>
+  </view>
+
+  <view class="section">
+    <text class="section-title">词语列表 ({{words.length}})</text>
+    <view class="words-list">
+      <view wx:if="{{words.length === 0}}" class="empty">
+        <text>暂无词语，请通过 OCR 或手动录入添加</text>
+      </view>
+      <view wx:for="{{words}}" wx:key="index" class="word-item">
+        <text class="word-text">{{item}}</text>
+        <text class="word-delete" bindtap="onDeleteWord" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-save" bindtap="onSave">保存词库</button>
+</view>
